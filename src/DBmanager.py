@@ -12,6 +12,13 @@ class DBManager:
         self.conn = psycopg2.connect(**Config.config())
         self.cur = self.conn.cursor()
 
+    def __del__(self):
+        """Закрытие соединения при удалении объекта"""
+        if hasattr(self, 'cur') and self.cur:
+            self.cur.close()
+        if hasattr(self, 'conn') and self.conn:
+            self.conn.close()
+
     def get_companies_and_vacancies_count(self) -> list[dict]:
 
         """Получить список всех компаний и их количества вакансий"""

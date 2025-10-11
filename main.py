@@ -36,45 +36,58 @@ def main():
         choice = input("Введите номер действия: ")
 
         # Обрабатываем выбор
-        if choice == "1":
-            # Показываем компании
-            print("\nКомпании и количество вакансий:")
-            companies = DBManager().get_companies_and_vacancies_count()
-            for company in companies:
-                print(f"- {company}")
-        elif choice == "2":
-            # Показываем все вакансии
-            print("\nВсе вакансии:")
-            vacancies = DBManager().get_all_vacancies()
-            for vacancy in vacancies:
-                print(f"- {vacancy}")
-        elif choice == "3":
-            # Показываем среднюю зарплату
-            print("\nСредняя зарплата:")
-            avg_salary = DBManager().get_avg_salary()
-            print(f"Средняя зарплата: {avg_salary} рублей")
-        elif choice == "4":
-            # Показываем вакансии с высокой зарплатой
-            print("\nВакансии с зарплатой выше средней:")
-            high_salary_vacancies = DBManager().get_vacancies_with_higher_salary()
-            for vacancy in high_salary_vacancies:
-                print(f"- {vacancy}")
-        elif choice == "5":
-            # Поиск по ключевому слову
-            keyword = input("Введите слово для поиска: ")
-            print(f"\nРезультаты поиска по слову '{keyword}':")
-            search_results = DBManager().get_vacancies_with_keyword(keyword)
-            if search_results:
-                for result in search_results:
-                    print(f"- {result}")
+        try:
+            if choice == "1":
+                # Показываем компании
+                print("\nКомпании и количество вакансий:")
+                companies = DBManager().get_companies_and_vacancies_count()
+                if companies:
+                    for company in companies:
+                        print(f"- {company['название компании']}: {company['количество вакансий']} вакансий")
+                else:
+                    print("Нет данных о компаниях")
+            elif choice == "2":
+                # Показываем все вакансии
+                print("\nВсе вакансии:")
+                vacancies = DBManager().get_all_vacancies()
+                if vacancies:
+                    for vacancy in vacancies:
+                        salary_info = f"{vacancy['зарплата от']}-{vacancy['зарплата до']}" if vacancy['зарплата до'] else f"от {vacancy['зарплата от']}"
+                        print(f"- {vacancy['название компании']}: {vacancy['название вакансии']} ({salary_info} руб.) - {vacancy['url']}")
+                else:
+                    print("Нет данных о вакансиях")
+            elif choice == "3":
+                # Показываем среднюю зарплату
+                print("\nСредняя зарплата:")
+                avg_salary = DBManager().get_avg_salary()
+                print(f"Средняя зарплата: {avg_salary} рублей")
+            elif choice == "4":
+                # Показываем вакансии с высокой зарплатой
+                print("\nВакансии с зарплатой выше средней:")
+                high_salary_vacancies = DBManager().get_vacancies_with_higher_salary()
+                if high_salary_vacancies:
+                    for vacancy in high_salary_vacancies:
+                        print(f"- {vacancy['название компании']}: {vacancy['название вакансии']} ({vacancy['зарплата от']} руб.) - {vacancy['url']}")
+                else:
+                    print("Нет вакансий с зарплатой выше средней")
+            elif choice == "5":
+                # Поиск по ключевому слову
+                keyword = input("Введите слово для поиска: ")
+                print(f"\nРезультаты поиска по слову '{keyword}':")
+                search_results = DBManager().get_vacancies_with_keyword(keyword)
+                if search_results:
+                    for result in search_results:
+                        print(f"- {result['company']}: {result['vacancy']} ({result['salary']} руб.) - {result['url']}")
+                else:
+                    print("Ничего не найдено")
+            elif choice == "6":
+                # Выход из программы
+                print("До свидания!")
+                break
             else:
-                print("Ничего не найдено")
-        elif choice == "6":
-            # Выход из программы
-            print("До свидания!")
-            break
-        else:
-            print("Неправильный выбор! Попробуйте еще раз.")
+                print("Неправильный выбор! Попробуйте еще раз.")
+        except Exception as e:
+            print(f"Произошла ошибка: {e}")
 
 
 def saver(saver):

@@ -3,7 +3,7 @@ import json
 
 class HhApi:
     
-    def init(self, file_worker: str):
+    def __init__(self, file_worker: str):
         self.url = "https://api.hh.ru/vacancies"
         self.headers = {"User-Agent": "HH-User-Agent"}
         self.params = {

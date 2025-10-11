@@ -6,6 +6,12 @@ class DBControllerEmployers:
 
     """Класс для сохранения работодателей в базу данных"""
 
+    def __init__(self, path_file: str = 'data/file_workers.json'):
+        """Инициализация подключения к базе данных"""
+        self.conn = psycopg2.connect(**Config.config())
+        self.cur = self.conn.cursor()
+        self.path_file = path_file
+
     def _create_table(self) -> None:
 
         """Создание таблицы работодателей"""
@@ -37,11 +43,23 @@ class DBControllerEmployers:
             print("Работодатели сохранены")
         except Exception as e:
             print(f"Ошибка при сохранении работодателей: {e}")
+        finally:
+            if self.cur:
+                self.cur.close()
+            if self.conn:
+                self.conn.close()
 
 
 class DBControllerVacancies:
 
     """Класс для сохранения вакансий в базу данных"""
+
+    def __init__(self, path_file: str = 'data/file_workers.json'):
+        """Инициализация подключения к базе данных"""
+        self.conn = psycopg2.connect(**Config.config())
+        self.cur = self.conn.cursor()
+        self.path_file = path_file
+        self.vacancies = Utils.reader_file(path_file)
 
     def _create_table(self) -> None:
 
@@ -110,3 +128,8 @@ class DBControllerVacancies:
             print("Вакансии сохранены")
         except Exception as e:
             print(f"Ошибка при сохранении вакансий: {e}")
+        finally:
+            if self.cur:
+                self.cur.close()
+            if self.conn:
+                self.conn.close()
