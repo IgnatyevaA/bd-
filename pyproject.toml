@@ -3,11 +3,13 @@ name = "coursework"
 version = "0.1.0"
 description = "Проект который работает с базой данных"
 authors = [
-    {name = "Your Name",email = "you@example.com"}
+    {name = "Your Name", email = "you@example.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "requests>=2.31.0",
+    "psycopg2-binary>=2.9.7"
 ]
 
 
