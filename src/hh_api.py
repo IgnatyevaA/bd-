@@ -5,9 +5,10 @@
 import requests
 import time
 from typing import List, Dict, Any
+from .abstract_base import AbstractAPIClient
 
 
-class HHAPIClient:
+class HHAPIClient(AbstractAPIClient):
     """Клиент для работы с API HeadHunter."""
 
     def __init__(self):

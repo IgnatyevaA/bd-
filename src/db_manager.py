@@ -5,9 +5,10 @@
 import psycopg2
 from configparser import ConfigParser
 from typing import List, Dict, Any
+from .abstract_base import AbstractDBManager
 
 
-class DBManager:
+class DBManager(AbstractDBManager):
     """Менеджер для работы с данными в базе данных."""
 
     def __init__(self, config_file: str = "config/database.ini") -> None:

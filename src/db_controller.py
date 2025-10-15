@@ -6,9 +6,10 @@ import psycopg2
 from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
 from configparser import ConfigParser
 from typing import List, Dict, Any, Optional
+from .abstract_base import AbstractDBController
 
 
-class DatabaseController:
+class DatabaseController(AbstractDBController):
     """Контроллер для работы с базой данных PostgreSQL."""
 
     def __init__(self, config_file: str = "config/database.ini"):
